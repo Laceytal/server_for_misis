@@ -1,0 +1,26 @@
+services:
+  catalog-service:
+    build: ./catalog-service
+    restart: unless-stopped
+    environment: [USER_SERVICE_URL=http://user-service:8001]
+    volumes: [catalog_data:/data]
+    healthcheck:
+      test: ["CMD","python","-c","import urllib.request;urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 15s
+      retries: 3
+  user-service:
+    build: ./user-service
+    restart: unless-stopped
+    volumes: [user_data:/data]
+    healthcheck:
+      test: ["CMD","python","-c","import urllib.request;urllib.request.urlopen('http://localhost:8001/health')"]
+      interval: 15s
+      retries: 3
+  frontend:
+    build: ./frontend
+    restart: unless-stopped
+    ports: ["127.0.0.1:8080:80"]
+    depends_on: [catalog-service, user-service]
+volumes:
+  catalog_data:
+  user_data:

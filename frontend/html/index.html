@@ -1,0 +1,17 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BoardGame Hub</title><link rel="stylesheet" href="style.css"></head><body>
+<header><h1>🎲 BoardGame Hub</h1>
+<div id="auth"><span id="who"></span>
+<input id="login" placeholder="логин"><input id="pw" type="password" placeholder="пароль">
+<button id="bLogin">Войти</button><button id="bReg">Регистрация</button><button id="bOut" hidden>Выйти</button></div></header>
+<main>
+<div class="bar"><input id="q" placeholder="Поиск..."><select id="cat"><option value="">Все категории</option>
+<option>strategy</option><option>party</option><option>coop</option><option>family</option></select></div>
+<p id="msg"></p><div id="grid"></div>
+<section id="admin" hidden><h2>Админ: добавить игру</h2>
+<form id="f"><input name="name" placeholder="Название" required>
+<select name="category"><option>strategy</option><option>party</option><option>coop</option><option>family</option></select>
+<input name="min_players" type="number" placeholder="мин. игроков" required><input name="max_players" type="number" placeholder="макс. игроков" required>
+<input name="minutes" type="number" placeholder="минут" required><input name="price" type="number" placeholder="цена" required>
+<input name="description" placeholder="описание"><button>Добавить</button></form></section>
+</main><script src="app.js"></script></body></html>
